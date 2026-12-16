@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffb6d2">
+<title>Pink Puppy Support Club</title>
+<style>
+:root{--pink:#ffb6d2;--hot:#ff6fae;--pale:#fff0f6;--cream:#fffafc;--ink:#66364e;--purple:#c6a6f7}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 10% 10%,#ffe0ed 0 2px,transparent 3px),linear-gradient(145deg,#fff0f6,#ffe0ec 48%,#f9eaff);background-size:28px 28px,auto;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:760px;margin:auto;padding:18px 15px 48px}
+.top{text-align:center;padding:20px 8px 10px}
+.pill{display:inline-block;background:#fff;border:2px dashed #ff9cc4;border-radius:99px;padding:7px 13px;font-size:12px;font-weight:800;letter-spacing:.07em;color:#c34d83}
+h1{font-size:clamp(2rem,8vw,3.7rem);line-height:1.02;margin:14px 0 8px;color:#e85b9a;text-shadow:2px 3px 0 white}
+.sub{font-size:15px;max-width:490px;margin:0 auto;line-height:1.55}
+.hero-dog{font-size:84px;display:inline-block;filter:drop-shadow(0 7px 0 #ffc9df);animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(4deg)}}
+.card{background:#fffafc;border:2px solid white;outline:2px solid #ffd0e2;border-radius:25px;padding:19px;box-shadow:0 9px 0 #f6c3d8,0 15px 28px #c75c8720;margin:18px 0}
+h2{font-size:1.25rem;margin:0 0 8px;color:#d84f8d}
+.small{font-size:13px;line-height:1.5;color:#8d6076}
+.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.btn{background:#ff8fbd;color:white;font-weight:800;border-radius:16px;padding:12px 15px;box-shadow:0 4px 0 #df6497;transition:.15s;flex:1 1 135px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #df6497}
+.btn.alt{background:#c5a4f4;box-shadow:0 4px 0 #9e7bce}
+.btn.soft{background:#ffe0ed;color:#a84270;box-shadow:0 4px 0 #f3b9d0}
+.output{background:#fff0f6;border:2px dashed #ffb1ce;border-radius:17px;padding:14px;margin-top:13px;min-height:62px;line-height:1.5;font-weight:700;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:#fff0f6;border:1.5px solid #ffd1e2;border-radius:18px;padding:13px;text-align:center}
+.tile .emoji{font-size:31px}
+.tile b{display:block;margin:5px 0}
+.progress{height:13px;background:#ffe1ed;border-radius:99px;overflow:hidden;margin:12px 0 7px}
+.bar{height:100%;width:38%;background:linear-gradient(90deg,#ff8fbd,#c6a6f7);border-radius:99px;transition:width .5s}
+.stat{display:flex;justify-content:space-between;font-size:12px;font-weight:800}
+.envelope{background:linear-gradient(135deg,#ffd9e9,#ffeefa);border:2px solid white;border-radius:18px;padding:18px;text-align:center}
+.note{display:none;background:white;border-radius:16px;padding:16px;margin-top:12px;line-height:1.6;border:1px dashed #f4a9c8}
+footer{text-align:center;font-size:12px;padding:20px;color:#98657d}
+.float{position:fixed;pointer-events:none;animation:rise 2.8s ease-out forwards;font-size:23px;z-index:5}
+@keyframes rise{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+.dogrow{font-size:25px;letter-spacing:7px;text-align:center;margin:8px}
+@media(max-width:480px){.wrap{padding:12px 12px 35px}.card{padding:16px}.grid{grid-template-columns:1fr 1fr}.btn{flex-basis:42%}h1{font-size:2.45rem}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+  <div class="pill">✿ THE VERY OFFICIAL FRIENDSHIP WEBSITE ✿</div>
+  <div class="hero-dog" aria-label="pink puppy">🐶🎀</div>
+  <h1>Pink Puppy<br>Support Club</h1>
+  <p class="sub">A tiny corner of the internet dedicated to one (1) sarcastic human who may or may not need a snack, a laugh, or a dramatic puppy.</p>
+  <div class="dogrow">🐾 🩷 🐾 🎀 🐾</div>
+</header>
+
+<section class="card">
+  <h2>🚨 Mood status detected</h2>
+  <p class="small">Our highly qualified puppy team has noticed that the vibes may be slightly off. Please select the current situation:</p>
+  <div class="btns">
+    <button class="btn" onclick="mood('annoyed')">😒 I’m annoyed</button>
+    <button class="btn alt" onclick="mood('sad')">🥺 A little sad</button>
+    <button class="btn soft" onclick="mood('chaos')">🌪️ Choose chaos</button>
+  </div>
+  <div class="output" id="moodOut" aria-live="polite">Waiting patiently… like a puppy outside a snack shop. 🐕</div>
+</section>
+
+<section class="card">
+  <h2>🤖 Aditya’s model-training dashboard</h2>
+  <p class="small">Current project: learning how to respond correctly to Level 2 sarcasm. Training data is limited. Confusion is unlimited.</p>
+  <div class="stat"><span>Understanding sarcasm</span><span id="percent">38%</span></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="btns">
+    <button class="btn alt" onclick="train()">🧠 Train the model</button>
+    <button class="btn soft" onclick="resetTraining()">↻ Reset training</button>
+  </div>
+  <div class="output" id="trainOut" aria-live="polite">System message: “Hmm.” detected. Model has no idea what that means.</div>
+</section>
+
+<section class="card">
+  <h2>🎁 Puppy-powered buttons</h2>
+  <p class="small">Press a button. A tiny puppy has prepared a very serious response.</p>
+  <div class="grid">
+    <div class="tile"><div class="emoji">🐾</div><b>Make me laugh</b><button class="btn" onclick="randomMessage('laugh')">Do it</button></div>
+    <div class="tile"><div class="emoji">🎀</div><b>Compliment delivery</b><button class="btn alt" onclick="randomMessage('compliment')">Deliver</button></div>
+    <div class="tile"><div class="emoji">🧸</div><b>Virtual comfort</b><button class="btn soft" onclick="randomMessage('comfort')">Unbox</button></div>
+    <div class="tile"><div class="emoji">🐶</div><b>Summon puppy</b><button class="btn" onclick="puppyRain()">Summon</button></div>
+  </div>
+  <div class="output" id="giftOut" aria-live="polite">Your delivery will appear here. No payment required. Only questionable puppy logistics.</div>
+</section>
+
+<section class="card">
+  <h2>🏅 Official Level 2 Sarcasm Certificate</h2>
+  <div class="envelope">
+    <div style="font-size:48px">🐩🎖️</div>
+    <strong style="font-size:20px;color:#d84f8d">CERTIFIED LEVEL 2 SASS MASTER</strong>
+    <p class="small">Awarded for outstanding achievements in sarcasm, side-eye, and making simple conversations unnecessarily entertaining.</p>
+    <div style="font-size:13px;font-weight:800">Status: UNSTOPPABLE (apparently)</div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>💌 A tiny note</h2>
+  <p class="small">No pressure to explain anything or pretend to be cheerful. Just a small reminder from your friend that you matter, and I hope your day gets a little less annoying.</p>
+  <div class="envelope">
+    <div style="font-size:42px">💌</div>
+    <button class="btn" onclick="toggleNote()">Open the extremely important envelope</button>
+    <div class="note" id="note">Official notice: You are allowed to have off days. You are also allowed to be sarcastic about them. The puppy committee recommends water, a snack, and being a little kinder to yourself. 🩷<br><br>— Your occasionally confused, still-training friend</div>
+  </div>
+</section>
+<footer>Made with 97% pink pixels, 3% puppy supervision & zero actual seriousness. 🐾</footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+function mood(type){
+ const messages={
+ annoyed:"🚨 ALERT: Level 2 sarcasm has entered the chat. Dispatching one tiny puppy with a snack and absolutely no follow-up questions. 🐶",
+ sad:"A soft pink puppy has been assigned to sit beside you. It has no advice. It just believes in snacks and taking things one minute at a time. 🩷",
+ chaos:"CHAOS MODE ACTIVATED. The puppy is wearing sunglasses, the playlist is questionable, and the responsible adults have left the building. 🕶️🐩"
+ };
+ byId("moodOut").textContent=messages[type];
+}
+const sets={
+ laugh:["Why did the puppy sit in the shade? Because it didn't want to be a hot dog. 🌭","Breaking news: local human is still sarcastic. Experts are calling it a long-term condition.","I asked the puppy for life advice. It said ‘woof’. Honestly, fair.","Your sarcasm subscription has renewed automatically. No refunds. 😭"],
+ compliment:["You have a very specific kind of funny that makes ordinary chats less ordinary. 🎀","Certified: your presence improves the general quality of the group chat.","You are allowed to be proud of yourself, even on days when you do absolutely nothing. 🩷","Your brain has premium settings. The sarcasm feature is just permanently switched on."],
+ comfort:["Sending one (1) extremely soft virtual puppy. Please handle with care. 🐶","No fixing, no pressure, no forced smiles. Just a little reminder that someone is in your corner.","Imagine a tiny puppy bringing you a blanket and then immediately getting tangled in it.","Take your time. The world can wait a minute. 🩷"]
+};
+function randomMessage(type){const a=sets[type];byId("giftOut").textContent=a[Math.floor(Math.random()*a.length)];}
+let progress=38;
+const training=["New data acquired: ‘whatever’. Model predicts 14 possible meanings. All may be wrong.","Sarcasm detected. Confidence: 12%. Panic level: 98%.","Training successful-ish. Model has learned that ‘I'm fine’ may require further investigation. Carefully.","Update: model now recognises the Level 2 eye-roll. Still cannot decode it.","Error 404: correct response not found. Suggestion: listen, don't assume, offer snacks."];
+function train(){progress=Math.min(100,progress+Math.floor(Math.random()*13)+5);byId("percent").textContent=progress+"%";byId("bar").style.width=progress+"%";byId("trainOut").textContent=training[Math.floor(Math.random()*training.length)];}
+function resetTraining(){progress=38;byId("percent").textContent="38%";byId("bar").style.width="38%";byId("trainOut").textContent="Factory reset complete. The model remains confused, but committed.";}
+function toggleNote(){const n=byId("note");n.style.display=n.style.display==="block"?"none":"block";}
+function puppyRain(){for(let i=0;i<18;i++){const e=document.createElement("span");e.className="float";e.textContent=["🐶","🎀","🐾","🩷","🐩"][Math.floor(Math.random()*5)];e.style.left=Math.random()*95+"vw";e.style.bottom="-35px";e.style.animationDelay=Math.random()*.7+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),3400);}}
+</script>
+</body>
+</html>
